@@ -1,0 +1,16 @@
+# AWS Secrets
+.aws/
+aws_credentials
+credentials.csv
+.env
+
+# Python junk
+__pycache__/
+*.pyc
+venv/
+
+# Terraform junk
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
