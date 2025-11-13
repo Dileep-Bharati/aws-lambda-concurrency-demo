@@ -39,9 +39,17 @@ resource "aws_lambda_function" "my_lambda" {
 
   # CRITICAL: Reserved Concurrency (The project goal)
  # reserved_concurrent_executions = 10
+  publish = true
 }
 
 # 5. Output the Function Name
 output "lambda_name" {
   value = aws_lambda_function.my_lambda.function_name
+}
+# 6. Create the Alias (The "Pointer")
+resource "aws_lambda_alias" "prod_alias" {
+  name             = "PROD"
+  description      = "Production environment pointing to latest version"
+  function_name    = aws_lambda_function.my_lambda.function_name
+  function_version = aws_lambda_function.my_lambda.version
 }
